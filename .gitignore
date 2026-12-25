@@ -1,0 +1,16 @@
+# Simulation output (rebuilt by running the tools)
+sim
+*.vcd
+*.vvp
+*.raw
+simulations/
+
+# LibreLane / OpenLane runs
+runs/
+
+# Editor and system files
+.vscode/
+*~
+*.swp
+.DS_Store
+Thumbs.db
