@@ -2,7 +2,7 @@
 
 A mixed-signal ADC built with open-source tools. The analog blocks are designed by hand, and the digital control logic goes from Verilog to layout with LibreLane/OpenROAD.
 
-**Status: in progress.** The SAR logic is written and passes its RTL test. The analog blocks are next.
+**Status: in progress.** The SAR logic passes its RTL test, and the comparator schematic passes its first simulation. The capacitor DAC is next.
 
 ## Target specification
 
@@ -29,7 +29,8 @@ These are design targets, not measured results.
 ## Progress
 
 - [x] SAR logic (RTL)
-- [ ] Comparator (StrongARM latch)
+- [x] Comparator (StrongARM latch): schematic and first simulation
+- [ ] Comparator: offset from device mismatch
 - [ ] Capacitor DAC
 - [ ] Sampling switch
 - [ ] Mixed-signal simulation of the full ADC
@@ -44,6 +45,9 @@ These are design targets, not measured results.
 |---|---|
 | `rtl/sar_logic.v` | SAR control logic |
 | `rtl/sar_tb.v` | Self-checking testbench with an ideal switch, DAC and comparator |
+| `analog/comparator.sch` | StrongARM comparator, 11 transistors (Xschem) |
+| `analog/comparator.sym` | Symbol for the comparator |
+| `analog/comparator_tb.sch` | Comparator testbench (Ngspice) |
 
 ## Run the RTL test
 
@@ -56,6 +60,19 @@ gtkwave sar.vcd
 ```
 
 The test converts one 0.8 V input step by step, then checks all 256 output codes against an ideal analog front end.
+
+## Run the comparator test
+
+Inside the IIC-OSIC-TOOLS container, with the `ihp-sg13g2` PDK selected:
+
+```bash
+cd analog
+xschem comparator_tb.sch
+```
+
+Click **Netlist**, then **Simulate**. The test makes four decisions near a 0.775 V input level, with `vinp` 50 mV and 2.3 mV (half an LSB) above and below `vinn`. All four are correct with typical models at 27 °C.
+
+Known limit: with a 2.3 mV difference, the NMOS input pair is too slow when both inputs are below about 0.3 V. The capacitor DAC will keep the comparator inputs near 0.6 V for close decisions.
 
 ## Tools
 
