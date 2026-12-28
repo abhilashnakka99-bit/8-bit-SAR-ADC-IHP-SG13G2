@@ -2,7 +2,7 @@
 
 A mixed-signal ADC built with open-source tools. The analog blocks are designed by hand, and the digital control logic goes from Verilog to layout with LibreLane/OpenROAD.
 
-**Status: in progress.** The SAR logic passes its RTL test, and the comparator schematic passes its first simulation. The capacitor DAC is next.
+**Status: in progress.** The full ADC schematic is complete and converts 8 test inputs correctly in a mixed-signal simulation with typical models. Mismatch, noise and layout are still to do.
 
 ## Target specification
 
@@ -31,9 +31,9 @@ These are design targets, not measured results.
 - [x] SAR logic (RTL)
 - [x] Comparator (StrongARM latch): schematic and first simulation
 - [ ] Comparator: offset from device mismatch
-- [ ] Capacitor DAC
-- [ ] Sampling switch
-- [ ] Mixed-signal simulation of the full ADC
+- [x] Capacitor DAC with built-in sampling switches: schematic and simulation
+- [x] Mixed-signal simulation of the full ADC: 8 input voltages, typical models
+- [ ] Full ADC: mismatch, noise and all process corners
 - [ ] SAR logic layout (LibreLane)
 - [ ] Analog layout
 - [ ] DRC and LVS
@@ -48,6 +48,16 @@ These are design targets, not measured results.
 | `analog/comparator.sch` | StrongARM comparator, 11 transistors (Xschem) |
 | `analog/comparator.sym` | Symbol for the comparator |
 | `analog/comparator_tb.sch` | Comparator testbench (Ngspice) |
+| `analog/cdac.sch` | 8-bit capacitor DAC with sampling, plus a matching twin capacitor |
+| `analog/dac_bit.sch` | Switches for one DAC bit |
+| `analog/sample_timing.sch` | Opens the top switch before the bottom switches |
+| `analog/answer_latch.sch` | Holds the comparator's answer while it resets |
+| `analog/inv.sch`, `nor2.sch`, `tgate.sch` | Inverter, NOR gate and transmission gate |
+| `analog/cdac_tb.sch` | DAC testbench |
+| `analog/sar_adc.sch` | Full ADC |
+| `analog/sar_adc_tb.sch` | Full ADC testbench |
+| `rtl/sar_logic.xspice` | Gate-level model of the SAR logic for Ngspice |
+| `rtl/make_xspice.py` | Rebuilds that model from `sar_logic.v` (needs Yosys) |
 
 ## Run the RTL test
 
@@ -72,7 +82,33 @@ xschem comparator_tb.sch
 
 Click **Netlist**, then **Simulate**. The test makes four decisions near a 0.775 V input level, with `vinp` 50 mV and 2.3 mV (half an LSB) above and below `vinn`. All four are correct with typical models at 27 °C.
 
-Known limit: with a 2.3 mV difference, the NMOS input pair is too slow when both inputs are below about 0.3 V. The capacitor DAC will keep the comparator inputs near 0.6 V for close decisions.
+Known limit: with a 2.3 mV difference, the NMOS input pair is too slow when both inputs are below about 0.3 V. The capacitor DAC keeps the comparator inputs near 0.6 V for close decisions.
+
+## Run the full ADC test
+
+Inside the same container:
+
+```bash
+cd analog
+xschem sar_adc_tb.sch
+```
+
+Click **Netlist**, then **Simulate**. It runs 8 conversions at 1 MS/s with the transistor-level analog circuit and a gate-level model of the SAR logic.
+
+| Input | Expected code | Simulated code |
+|---|---|---|
+| 0.0023 V | 0 | 0 |
+| 0.1008 V | 21 | 21 |
+| 0.4008 V | 85 | 85 |
+| 0.5977 V | 127 | 127 |
+| 0.6023 V | 128 | 128 |
+| 0.8000 V | 170 | 170 |
+| 1.0008 V | 213 | 213 |
+| 1.1977 V | 255 | 255 |
+
+Results are from the schematic at 27 °C with typical models. In spot checks, code changes were within about 0.2 LSB of ideal. With fast transistors at 125 °C the one code checked was off by about half an LSB or more, which still needs work.
+
+If you change `sar_logic.v`, run `python3 make_xspice.py` in `rtl` before simulating again.
 
 ## Tools
 

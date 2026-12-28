@@ -1,0 +1,153 @@
+* Gate-level model of sar_logic.v, made by make_xspice.py. Do not edit by hand.
+.subckt sar_logic clk rst_n start comp sample dac7 dac6 dac5 dac4 dac3 dac2 dac1 dac0 dout7 dout6 dout5 dout4 dout3 dout2 dout1 dout0 done
+abin [clk rst_n start comp] [n2 n3 n4 n5] m_adc
+about [n6 n14 n13 n12 n11 n10 n9 n8 n7 n22 n21 n20 n19 n18 n17 n16 n15 n23] [sample dac7 dac6 dac5 dac4 dac3 dac2 dac1 dac0 dout7 dout6 dout5 dout4 dout3 dout2 dout1 dout0 done] m_dac
+arst n3 rst m_inv
+a0 n24 n25 m_inv
+a1 n26 n27 m_inv
+a2 n4 n28 m_inv
+a3 n29 n30 m_inv
+a4 n31 n32 m_inv
+a5 n33 n34 m_inv
+a6 n35 n36 m_inv
+a7 n37 n38 m_inv
+a8 n39 n40 m_inv
+a9 n41 n42 m_inv
+a10 [n25 n27] n43 m_d_or
+a11 n43 n44 m_inv
+a12 [n27 n4] n45 m_d_and
+a13 [n26 n28] n46 m_d_or
+a14 [n25 n26] n47 m_d_and
+a15 n47 n48 m_inv
+a16 [n46 n48] n49 m_d_and
+a17 n49 n50 m_inv
+a18 [n29 n49] n51 m_d_and
+a19 [n31 n47] n52 m_d_and
+a20 [n51 n52] n53 m_d_or
+a21 [n31 n49] n54 m_d_and
+a22 [n33 n47] n55 m_d_and
+a23 [n54 n55] n56 m_d_or
+a24 [n33 n49] n57 m_d_and
+a25 [n35 n47] n58 m_d_and
+a26 [n57 n58] n59 m_d_or
+a27 [n35 n49] n60 m_d_and
+a28 [n37 n47] n61 m_d_and
+a29 [n60 n61] n62 m_d_or
+a30 [n37 n49] n63 m_d_and
+a31 [n39 n47] n64 m_d_and
+a32 [n63 n64] n65 m_d_or
+a33 [n39 n49] n66 m_d_and
+a34 [n41 n47] n67 m_d_and
+a35 [n66 n67] n68 m_d_or
+a36 [n41 n49] n69 m_d_and
+a37 [n45 n69] n70 m_d_or
+a38 [n26 n29] n71 m_d_and
+a39 [n24 n71] n72 m_d_or
+a40 [n46 n72] n73 m_d_and
+a41 [n6 n47] n74 m_d_and
+a42 [n49 n74] n75 m_d_or
+a43 [n7 n49] n76 m_d_and
+a44 [n25 n5] n77 m_d_or
+a45 [n7 n77] n78 m_d_and
+a46 [n29 n78] n79 m_d_or
+a47 [n47 n79] n80 m_d_and
+a48 [n76 n80] n81 m_d_or
+a49 [n8 n49] n82 m_d_and
+a50 [n5 n30] n83 m_d_or
+a51 [n8 n83] n84 m_d_and
+a52 [n31 n84] n85 m_d_or
+a53 [n47 n85] n86 m_d_and
+a54 [n82 n86] n87 m_d_or
+a55 [n9 n49] n88 m_d_and
+a56 [n5 n32] n89 m_d_or
+a57 [n9 n89] n90 m_d_and
+a58 [n33 n90] n91 m_d_or
+a59 [n47 n91] n92 m_d_and
+a60 [n88 n92] n93 m_d_or
+a61 [n10 n49] n94 m_d_and
+a62 [n5 n34] n95 m_d_or
+a63 [n10 n95] n96 m_d_and
+a64 [n35 n96] n97 m_d_or
+a65 [n47 n97] n98 m_d_and
+a66 [n94 n98] n99 m_d_or
+a67 [n11 n49] n100 m_d_and
+a68 [n5 n36] n101 m_d_or
+a69 [n11 n101] n102 m_d_and
+a70 [n37 n102] n103 m_d_or
+a71 [n47 n103] n104 m_d_and
+a72 [n100 n104] n105 m_d_or
+a73 [n12 n49] n106 m_d_and
+a74 [n5 n38] n107 m_d_or
+a75 [n12 n107] n108 m_d_and
+a76 [n39 n108] n109 m_d_or
+a77 [n47 n109] n110 m_d_and
+a78 [n106 n110] n111 m_d_or
+a79 [n13 n49] n112 m_d_and
+a80 [n5 n40] n113 m_d_or
+a81 [n13 n113] n114 m_d_and
+a82 [n41 n114] n115 m_d_or
+a83 [n47 n115] n116 m_d_and
+a84 [n112 n116] n117 m_d_or
+a85 [n5 n42] n118 m_d_or
+a86 [n14 n118] n119 m_d_and
+a87 [n48 n119] n120 m_d_or
+a88 [n14 n50] n121 m_d_or
+a89 [n120 n121] n122 m_d_and
+a90 [n15 n43] n123 m_d_and
+a91 [n44 n78] n124 m_d_and
+a92 [n123 n124] n125 m_d_or
+a93 [n16 n43] n126 m_d_and
+a94 [n44 n84] n127 m_d_and
+a95 [n126 n127] n128 m_d_or
+a96 [n17 n43] n129 m_d_and
+a97 [n44 n90] n130 m_d_and
+a98 [n129 n130] n131 m_d_or
+a99 [n18 n43] n132 m_d_and
+a100 [n44 n96] n133 m_d_and
+a101 [n132 n133] n134 m_d_or
+a102 [n19 n43] n135 m_d_and
+a103 [n44 n102] n136 m_d_and
+a104 [n135 n136] n137 m_d_or
+a105 [n20 n43] n138 m_d_and
+a106 [n44 n108] n139 m_d_and
+a107 [n138 n139] n140 m_d_or
+a108 [n21 n43] n141 m_d_and
+a109 [n44 n114] n142 m_d_and
+a110 [n141 n142] n143 m_d_or
+a111 [n22 n43] n144 m_d_and
+a112 [n44 n119] n145 m_d_and
+a113 [n144 n145] n146 m_d_or
+a114 n53 n2 NULL rst n29 NULL m_dff
+a115 n56 n2 NULL rst n31 NULL m_dff
+a116 n59 n2 NULL rst n33 NULL m_dff
+a117 n62 n2 NULL rst n35 NULL m_dff
+a118 n65 n2 NULL rst n37 NULL m_dff
+a119 n68 n2 NULL rst n39 NULL m_dff
+a120 n70 n2 NULL rst n41 NULL m_dff
+a121 n73 n2 NULL rst n24 NULL m_dff
+a122 n75 n2 rst NULL n6 NULL m_dff
+a123 n81 n2 NULL rst n7 NULL m_dff
+a124 n87 n2 NULL rst n8 NULL m_dff
+a125 n93 n2 NULL rst n9 NULL m_dff
+a126 n99 n2 NULL rst n10 NULL m_dff
+a127 n105 n2 NULL rst n11 NULL m_dff
+a128 n111 n2 NULL rst n12 NULL m_dff
+a129 n117 n2 NULL rst n13 NULL m_dff
+a130 n122 n2 NULL rst n14 NULL m_dff
+a131 n44 n2 NULL rst n23 NULL m_dff
+a132 n50 n2 NULL rst n26 NULL m_dff
+a133 n125 n2 NULL rst n15 NULL m_dff
+a134 n128 n2 NULL rst n16 NULL m_dff
+a135 n131 n2 NULL rst n17 NULL m_dff
+a136 n134 n2 NULL rst n18 NULL m_dff
+a137 n137 n2 NULL rst n19 NULL m_dff
+a138 n140 n2 NULL rst n20 NULL m_dff
+a139 n143 n2 NULL rst n21 NULL m_dff
+a140 n146 n2 NULL rst n22 NULL m_dff
+.model m_adc adc_bridge(in_low=0.50 in_high=0.70 rise_delay=10p fall_delay=10p)
+.model m_dac dac_bridge(out_low=0 out_high=1.2 out_undef=0.6 t_rise=50p t_fall=50p)
+.model m_inv d_inverter(rise_delay=30p fall_delay=30p)
+.model m_d_and d_and(rise_delay=50p fall_delay=50p)
+.model m_d_or d_or(rise_delay=50p fall_delay=50p)
+.model m_dff d_dff(clk_delay=150p set_delay=150p reset_delay=150p ic=2)
+.ends
